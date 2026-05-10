@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Geo P2: The May 2026 Master Arsenal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Outfit:wght@700;900&display=swap');
+
+        :root {
+            --bg-color: #080c16;
+            --surface-color: #121826;
+            --surface-alt: #1a2235;
+            --primary: #00e5ff;
+            --accent: #ff007a;
+            --warning: #ffb800;
+            --success: #00ff88;
+            --text-main: #f0f4f8;
+            --text-muted: #8b9bb4;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--warning);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+        }
+
+        .unit-section {
+            margin-bottom: 5rem;
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* CSS Grid for dense layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .chain-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chain-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 229, 255, 0.4);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            background: var(--surface-alt);
+        }
+
+        .chain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            opacity: 0.5;
+        }
+
+        .card-alt::before { background: var(--accent); }
+        .card-warn::before { background: var(--warning); }
+        .card-succ::before { background: var(--success); }
+
+        .chain-title {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chain-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .node-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .arrow-down {
+            color: var(--text-muted);
+            font-weight: 900;
+            margin-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        .node {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+
+        .model-answer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-left: 2px solid var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .model-answer strong {
+            color: var(--primary);
+        }
+
+        .cross-link {
+            display: inline-block;
+            background: rgba(255, 0, 122, 0.15);
+            color: #ffb6ff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>May 2026: The Master Arsenal</h1>
+    <div class="subtitle">⚠️ FULL COVERAGE: Over 20 High-Yield Logic Chains for Maximum Marks</div>
+
+    <!-- UNIT 1: POPULATION -->
+    <div class="unit-section">
+        <h2>🌍 Unit 1: Changing Population</h2>
+        
+        <div class="grid-container">
+            <!-- Chain 1 -->
+            <div class="chain-card">
+                <div class="chain-title">Female Empowerment & TFR <span class="tag">Fertility</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Increased female education & career focus</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Delayed marriage & use of contraceptives</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Lower Total Fertility Rate (TFR)</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 2 -->
+            <div class="chain-card card-alt">
+                <div class="chain-title">Anti-Natalist Policy (China) <span class="tag">Policy</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Strict government birth restrictions</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Drastic reduction in youth dependency</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Future labor shortages & skewed gender ratio</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 3 -->
+            <div class="chain-card card-alt">
+                <div class="chain-title">Pro-Natalist Policy (France/Singapore) <span class="tag">Policy</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Financial incentives / tax breaks for children</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Lowers economic burden of child-rearing</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Slight increase in birth rates (combats aging)</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 4 -->
+            <div class="chain-card card-warn">
+                <div class="chain-title">Aging Population Burden <span class="tag">Structure</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">High life expectancy + Low birth rates</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Larger proportion of elderly dependents</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Massive strain on healthcare & pension systems</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 5 -->
+            <div class="chain-card card-succ">
+                <div class="chain-title">Demographic Dividend (Success) <span class="tag">Economy</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Rapid drop in fertility rate</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Large working-age population vs low dependents</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Increased labor supply, savings & economic growth</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 6 -->
+            <div class="chain-card card-warn">
+                <div class="chain-title">Demographic Dividend (Failure) <span class="tag">Economy</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Large working-age population created</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Government fails to create jobs / invest in education</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">High youth unemployment & social instability</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 7 -->
+            <div class="chain-card">
+                <div class="chain-title">Migration: Remittances <span class="tag">Migration</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Economic migrants work in HICs</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Send capital (remittances) back to source country</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Stimulates local economy & funds education/health</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 8 -->
+            <div class="chain-card card-alt">
+                <div class="chain-title">Human Trafficking <span class="tag">Migration</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Extreme poverty in source country</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Deception by traffickers promising jobs</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Exploitation / forced labor in destination country</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIT 2: CLIMATE -->
+    <div class="unit-section">
+        <h2>🌡️ Unit 2: Global Climate</h2>
+        
+        <div class="grid-container">
+            <!-- Chain 1 -->
+            <div class="chain-card card-warn">
+                <div class="chain-title">Deforestation & Carbon Sinks <span class="tag">Cause</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Clearing forests for agriculture</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Reduction in photosynthesis (loss of sink)</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Increased atmospheric CO2 driving warming</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 2 -->
+            <div class="chain-card card-warn">
+                <div class="chain-title">Permafrost Melt (Positive Feedback) <span class="tag">Feedback</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Rising global temperatures</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Melting of tundra permafrost</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Release of trapped methane (CH4) accelerating warming</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 3 -->
+            <div class="chain-card">
+                <div class="chain-title">Ocean Acidification <span class="tag">Impact</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Increased atmospheric CO2 emissions</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Oceans absorb excess CO2 (lowering pH)</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Destruction of coral reefs & marine ecosystems</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 4 -->
+            <div class="chain-card card-warn">
+                <div class="chain-title">Extreme Weather vs Agriculture <span class="tag">Impact</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Higher sea surface temperatures</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">More frequent/intense droughts & cyclones</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Destruction of crops leading to food insecurity</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 5 -->
+            <div class="chain-card card-alt">
+                <div class="chain-title">Vulnerability of LICs <span class="tag">Vulnerability</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Low national income & poor infrastructure</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Inability to afford adaptation (e.g. flood defenses)</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Disproportionately high human/economic losses</div></div>
+                </div>
+                <div class="cross-link">🔗 Option G: Slums highly vulnerable to floods</div>
+            </div>
+
+            <!-- Chain 6 -->
+            <div class="chain-card card-alt">
+                <div class="chain-title">Corporate Vulnerability <span class="tag">Vulnerability</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Climate change causes extreme weather events</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Disruption of transport routes & factories</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Supply chain breakdown & massive profit loss for TNCs</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 7 -->
+            <div class="chain-card card-succ">
+                <div class="chain-title">Adaptation (Hard Engineering) <span class="tag">Response</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Sea level rise threatens coastal cities</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Construction of sea walls / levees</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Protects assets but incurs massive ongoing costs</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 8 -->
+            <div class="chain-card card-succ">
+                <div class="chain-title">Mitigation (Carbon Tax) <span class="tag">Response</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Government taxes corporate GHG emissions</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Creates financial disincentive for fossil fuels</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Shift towards renewable energy investments</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIT 3: RESOURCES -->
+    <div class="unit-section">
+        <h2>⚡ Unit 3: Resource Consumption & Security</h2>
+        
+        <div class="grid-container">
+            <!-- Chain 1 -->
+            <div class="chain-card card-succ">
+                <div class="chain-title">Virtual Water Trade <span class="tag">Water</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Water-scarce country imports water-intensive crops</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Saves domestic freshwater resources</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Shifts environmental burden to exporting country</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 2 -->
+            <div class="chain-card card-warn">
+                <div class="chain-title">Economic Water Scarcity <span class="tag">Water</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Abundant physical groundwater exists</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Lack of capital/technology to extract & pipe it</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Severe water insecurity for local population</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 3 -->
+            <div class="chain-card">
+                <div class="chain-title">Changing Diets (BRICS) <span class="tag">Food</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Rising middle class in emerging economies</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Shift from plant-based to meat-heavy diets</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Massive increase in grain/water needed for livestock</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 4 -->
+            <div class="chain-card card-alt">
+                <div class="chain-title">WFE Nexus: Biofuels <span class="tag">Nexus</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Desire to reduce reliance on fossil fuels (Energy)</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Convert agricultural land to grow biofuel crops</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Less land for food causes price spikes (Food Insecurity)</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 5 -->
+            <div class="chain-card card-alt">
+                <div class="chain-title">WFE Nexus: Desalination <span class="tag">Nexus</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Severe physical water scarcity (Water)</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Building desalination plants to purify seawater</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Highly energy-intensive, increasing emissions (Energy)</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 6 -->
+            <div class="chain-card card-warn">
+                <div class="chain-title">E-Waste Dumping <span class="tag">Waste</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Planned obsolescence in tech industry</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Massive increase in electronic waste sent to LICs</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Toxic heavy metals leach into soil and water</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 7 -->
+            <div class="chain-card card-succ">
+                <div class="chain-title">Circular Economy (PaaS) <span class="tag">Solution</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Companies lease products instead of selling (Products as a Service)</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Financial incentive to make goods durable/repairable</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Drastic reduction in virgin resource extraction</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 8 -->
+            <div class="chain-card card-warn">
+                <div class="chain-title">Neo-Malthusian Theory <span class="tag">Theory</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Population grows exponentially</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Exceeds carrying capacity (food grows arithmetically)</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Resource crisis checks population (Famine/War)</div></div>
+                </div>
+            </div>
+
+            <!-- Chain 9 -->
+            <div class="chain-card card-succ">
+                <div class="chain-title">Boserupian Theory <span class="tag">Theory</span></div>
+                <div class="chain-flow">
+                    <div class="node-row"><div class="node">Population approaches resource limit</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Necessity drives technological innovation (e.g. Green Rev.)</div></div>
+                    <div class="arrow-down">↓</div>
+                    <div class="node-row"><div class="node">Increased food production avoids the crisis</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
